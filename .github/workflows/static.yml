@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Link Check Scam | Admin & Cọc Tiền</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Arial, sans-serif; background: #020617; color: #e5e7eb; margin: 0; }
+    header { padding: 20px; text-align: center; border-bottom: 1px solid #1e293b; }
+    header h1 { color: #38bdf8; margin: 0; }
+    main { max-width: 800px; margin: 30px auto; padding: 20px; }
+    .box { background: #020617; padding: 25px; border-radius: 14px; box-shadow: 0 0 25px rgba(0,0,0,0.5); }
+    input, textarea { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: none; font-size: 15px; }
+    button { width: 100%; margin-top: 15px; padding: 14px; border-radius: 10px; border: none; font-size: 16px; font-weight: bold; background: #38bdf8; cursor: pointer; }
+    button:hover { background: #0ea5e9; }
+    .result { margin-top: 20px; font-size: 16px; }
+    .safe { color: #22c55e; }
+    .warn { color: #facc15; }
+    .scam { color: #ef4444; }
+    footer { text-align: center; padding: 20px; font-size: 14px; color: #64748b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔗 LINK CHECK SCAM</h1>
+  <p>Kiểm tra link – admin – giao dịch cọc tiền</p>
+</header>
+
+<main>
+  <div class="box">
+    <h2>✅ ADMIN UY TÍN</h2>
+    <p>Danh sách admin đã được cộng đồng xác minh (demo):</p>
+    <ul>
+      <li>✔️ Admin NguyenVanA – Facebook: fb.com/nguyenvana</li>
+      <li>✔️ Admin TranVanB – Zalo: 09xx xxx xxx</li>
+      <li>✔️ Admin LeVanC – Discord: levanc#1234</li>
+    </ul>
+  </div>
+
+  <div class="box" style="margin-top:30px">
+    <h2>🔍 CHECK SCAM ADMIN / LINK</h2>
+    <label>🔗 Link giao dịch / nhóm / website:</label>
+    <input type="text" id="link" placeholder="https://...">
+
+    <label>📝 Nội dung giao dịch:</label>
+    <textarea id="content" placeholder="Admin yêu cầu cọc tiền offline..." rows="4"></textarea>
+
+    <button onclick="checkScam()">🚨 CHECK SCAM</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="box" style="margin-top:30px">
+    <h2>🚨 FORM REPORT ADMIN CỌC TIỀN</h2>
+    <label>👤 Tên admin bị tố cáo:</label>
+    <input type="text" id="r_name" placeholder="Tên admin">
+
+    <label>🔗 Link / ID admin:</label>
+    <input type="text" id="r_link" placeholder="Facebook / Zalo / Discord">
+
+    <label>💰 Số tiền cọc:</label>
+    <input type="text" id="r_money" placeholder="VD: 500.000đ">
+
+    <label>📝 Mô tả sự việc:</label>
+    <textarea id="r_desc" rows="4" placeholder="Chi tiết giao dịch, bằng chứng..."></textarea>
+
+    <button onclick="sendReport()">📩 GỬI REPORT</button>
+    <div id="reportResult" class="result"></div>
+  </div>
+</main>
+
+<footer>
+  © 2026 Link Check Scam | Admin cọc tiền cần xác minh kỹ
+</footer>
+
+<script>
+  // ====== CONFIG ======
+  const DISCORD_WEBHOOK_URL = "PASTE_DISCORD_WEBHOOK_HERE"; // ví dụ: https://discord.com/api/webhooks/...
+  const ADMIN_PASSWORD = "admin123"; // đổi mật khẩu này
+
+  // ====== CHECK SCAM ======
+  const scamKeywords = [
+    "cọc tiền",
+    "chuyển khoản trước",
+    "admin giữ tiền",
+    "bên mình uy tín",
+    "offline nhưng cọc",
+    "cam kết 100%",
+    "không cọc không làm",
+    "chỉ hôm nay",
+    "không hoàn cọc"
+  ];
+
+  const riskyDomains = ["bit.ly", "tinyurl", "t.me", "zalo.me", "fb.me"];
+
+  function checkScam() {
+    const link = document.getElementById("link").value.toLowerCase();
+    const text = document.getElementById("content").value.toLowerCase();
+    const result = document.getElementById("result");
+
+    let score = 0;
+    let reasons = [];
+
+    scamKeywords.forEach(k => {
+      if (text.includes(k)) { score += 2; reasons.push("Từ khóa nguy hiểm: " + k); }
+    });
+
+    riskyDomains.forEach(d => {
+      if (link.includes(d)) { score += 2; reasons.push("Link trung gian/rút gọn: " + d); }
+    });
+
+    if (text.includes("admin") && text.includes("cọc")) {
+      score += 3;
+      reasons.push("Admin yêu cầu cọc tiền");
+    }
+
+    if (score >= 6) {
+      result.innerHTML = `⚠️ <span class="scam">NGUY CƠ LỪA ĐẢO CAO</span><br>${reasons.join("<br>")}`;
+    } else if (score >= 3) {
+      result.innerHTML = `⚠️ <span class="warn">CẦN XÁC MINH THÊM</span><br>${reasons.join("<br>")}`;
+    } else {
+      result.innerHTML = `✅ <span class="safe">CHƯA THẤY DẤU HIỆU RÕ RÀNG</span>`;
+    }
+  }
+
+  // ====== REPORT SYSTEM ======
+  function sendReport() {
+    const name = r_name.value;
+    const link = r_link.value;
+    const money = r_money.value;
+    const desc = r_desc.value;
+
+    if (!name || !link || !money) {
+      reportResult.innerHTML = "⚠️ Vui lòng nhập đầy đủ thông tin";
+      return;
+    }
+
+    const reports = JSON.parse(localStorage.getItem("reports") || "[]");
+    reports.push({ name, link, money, desc, time: new Date().toLocaleString() });
+    localStorage.setItem("reports", JSON.stringify(reports));
+
+    // gửi Discord webhook
+    if (DISCORD_WEBHOOK_URL.includes("discord")) {
+      fetch(DISCORD_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `🚨 REPORT ADMIN CỌC TIỀN
+👤 ${name}
+🔗 ${link}
+💰 ${money}
+📝 ${desc}`
+        })
+      });
+    }
+
+    reportResult.innerHTML = "✅ Đã gửi report – admin sẽ duyệt";
+  }
+
+  // ====== ADMIN PANEL ======
+  function adminLogin() {
+    const pass = document.getElementById("adminPass").value;
+    if (pass === ADMIN_PASSWORD) {
+      document.getElementById("adminPanel").style.display = "block";
+      loadReports();
+    } else alert("Sai mật khẩu admin");
+  }
+
+  function loadReports() {
+    const list = document.getElementById("reportList");
+    const reports = JSON.parse(localStorage.getItem("reports") || "[]");
+    list.innerHTML = reports.map((r, i) =>
+      `<li>[${r.time}] ${r.name} – ${r.money} 
+      <button onclick="markScam('${r.name}')">Đánh dấu scam</button></li>`
+    ).join("");
+  }
+
+  function markScam(name) {
+    const scams = JSON.parse(localStorage.getItem("scamAdmins") || "[]");
+    if (!scams.includes(name)) scams.push(name);
+    localStorage.setItem("scamAdmins", JSON.stringify(scams));
+    alert("Đã đánh dấu admin scam: " + name);
+  }
+</script>
+
+</body>
+</html>
